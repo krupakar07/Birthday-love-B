@@ -1,0 +1,156 @@
+/* GLOBAL STYLES */
+body {
+    margin: 0; padding: 0;
+    font-family: 'Poppins', sans-serif;
+    background: #fff0f3; /* Light Pink */
+    color: #590d22;
+    overflow-x: hidden;
+    text-align: center;
+}
+
+.screen {
+    width: 100%; height: 100vh;
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: center;
+    position: absolute; top: 0; left: 0;
+    transition: all 0.5s ease;
+}
+
+.hidden { display: none !important; opacity: 0; }
+.visible { display: flex !important; opacity: 1; }
+
+/* PAGE 1: COUNTDOWN */
+h1 { font-family: 'Fredoka One', cursive; color: #ff4d6d; font-size: 2.5rem; margin: 0 20px; }
+.highlight { color: #c9184a; }
+.subtitle { color: #800f2f; margin-bottom: 30px; }
+
+.timer-container { display: flex; gap: 15px; margin-bottom: 40px; }
+.time-box {
+    background: #ffccd5;
+    padding: 15px; border-radius: 10px;
+    width: 60px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+.time-box span { display: block; font-size: 2rem; font-weight: bold; color: #a4133c; }
+.time-box small { font-size: 0.7rem; text-transform: uppercase; }
+
+.btn-primary {
+    background: linear-gradient(45deg, #ff4d6d, #c9184a);
+    color: white; border: none; padding: 15px 40px;
+    border-radius: 50px; font-size: 1.2rem; cursor: pointer;
+    box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4);
+    animation: pulse 2s infinite;
+}
+
+/* PAGE 2: INTERACTION CARD */
+.card-modal {
+    background: white; padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    width: 80%; max-width: 400px;
+    border: 2px solid #ffccd5;
+}
+.btn-group { display: flex; gap: 20px; justify-content: center; margin: 20px 0; }
+.btn-yes { background: #55a630; color: white; padding: 10px 30px; border: none; border-radius: 5px; cursor: pointer; }
+.btn-no { background: #d00000; color: white; padding: 10px 30px; border: none; border-radius: 5px; cursor: pointer; position: relative; }
+
+/* PAGE 3: THE PARTY ROOM */
+.dark-room {
+    background-color: #2b2d42; /* Dark Blue/Black */
+    color: white;
+    transition: background-color 1s ease;
+}
+.light-room { background-color: #fff0f3; color: #590d22; }
+
+.step-btn {
+    display: block; width: 250px; margin: 15px auto;
+    padding: 15px; border-radius: 10px; border: none;
+    font-size: 1.1rem; cursor: pointer;
+    background: rgba(255,255,255,0.2); color: white;
+    border: 1px solid rgba(255,255,255,0.5);
+    transition: all 0.3s;
+}
+.step-btn:hover { transform: scale(1.05); background: rgba(255,255,255,0.4); }
+.hidden-btn { display: none; }
+
+/* Decor items initially hidden */
+.hidden-decor { opacity: 0; transform: translateY(50px); transition: all 1s ease; }
+.show-decor { opacity: 1; transform: translateY(0); }
+
+.bunting { font-size: 2rem; margin-top: 20px; letter-spacing: 10px; }
+.cake { font-size: 5rem; margin-top: 20px; animation: bounce 2s infinite; }
+.hbd-text { font-family: 'Dancing Script', cursive; font-size: 3rem; color: #ff4d6d; margin-top: 20px; }
+
+/* PAGE 4: ENVELOPE */
+.envelope-container { cursor: pointer; margin-top: 50px; }
+.envelope {
+    width: 300px; height: 200px; background: #ff4d6d;
+    position: relative; margin: 0 auto;
+    display: flex; justify-content: center; align-items: flex-start;
+}
+.flap {
+    width: 0; height: 0;
+    border-left: 150px solid transparent;
+    border-right: 150px solid transparent;
+    border-top: 100px solid #a4133c; /* Darker flap */
+    position: absolute; top: 0; left: 0; z-index: 2;
+    transform-origin: top; transition: transform 0.6s;
+}
+.letter {
+    width: 280px; height: 350px; background: white;
+    position: absolute; top: 5px; padding: 20px;
+    box-shadow: 0 0 5px rgba(0,0,0,0.2);
+    font-family: 'Dancing Script', cursive; font-size: 1.2rem;
+    text-align: left; color: #333;
+    z-index: 1; transition: transform 0.6s, z-index 0.6s;
+}
+.open .flap { transform: rotateX(180deg); z-index: 0; }
+.open .letter { transform: translateY(-150px); z-index: 3; }
+
+/* ANIMATIONS */
+@keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
+@keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+
+
+
+/* Custom Color for the Music Button */
+#btn-music {
+    background: linear-gradient(45deg, #7209b7, #4cc9f0); /* Purple to Blue */
+    color: white;
+    border: none;
+    box-shadow: 0 0 15px rgba(114, 9, 183, 0.5); /* Glowing effect */
+    font-weight: bold;
+}
+
+#btn-music:hover {
+    transform: scale(1.1); /* Grows slightly bigger when hovered */
+    box-shadow: 0 0 25px rgba(114, 9, 183, 0.8); /* Glows brighter */
+}
+
+/* Custom Color for the Decorate Button */
+#btn-decorate {
+    background: linear-gradient(45deg, #FF512F, #F09819); /* Vibrant Orange-Red to Gold */
+    color: white;
+    border: none;
+    box-shadow: 0 0 15px rgba(255, 81, 47, 0.5); /* Warm glowing effect */
+    font-weight: bold;
+}
+
+#btn-decorate:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 25px rgba(255, 81, 47, 0.8);
+}
+
+/* Custom Color for the Message Button */
+#btn-next {
+    background: linear-gradient(45deg, #FF416C, #FF4B2B); /* Cherry Pink to Vibrant Red */
+    color: white;
+    border: none;
+    box-shadow: 0 0 15px rgba(255, 65, 108, 0.5); /* Soft pinkish-red glow */
+    font-weight: bold;
+}
+
+#btn-next:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 25px rgba(255, 65, 108, 0.8);
+}

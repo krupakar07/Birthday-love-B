@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Bubuu!</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Poppins:wght@300;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+
+    <div id="page1" class="screen visible">
+        <h1>Counting down to <span class="highlight">Bubuu's</span> special day</h1>
+        <p class="subtitle">You mean more to me than words can ever explain 🌸</p>
+        
+        <div class="timer-container">
+            <div class="time-box"><span id="days">00</span><small>Days</small></div>
+            <div class="time-box"><span id="hours">00</span><small>Hours</small></div>
+            <div class="time-box"><span id="minutes">00</span><small>Minutes</small></div>
+            <div class="time-box"><span id="seconds">00</span><small>Seconds</small></div>
+        </div>
+
+        <p class="waiting-text">✨ A special celebration awaits you at midnight... ✨</p>
+        <button class="btn-primary" onclick="goToPage(2)">Let's Celebrate! 🩷</button>
+    </div>
+
+    <div id="page2" class="screen hidden">
+        <div class="card-modal">
+            <h2>It's Your Special Day! ✨</h2>
+            <p>Do you wanna see what I made??</p>
+            <div class="btn-group">
+                <button class="btn-yes" onclick="goToPage(3)">Yes! 🙈</button>
+                <button class="btn-no" onmouseover="moveButton(this)">No</button>
+            </div>
+            <p class="small-note">Have a look at it, Madam Jiii 👀</p>
+        </div>
+    </div>
+
+    <div id="page3" class="screen hidden dark-room">
+        <div class="party-controls">
+            <h1>Let's Celebrate! 🥳</h1>
+            
+            <button id="btn-lights" class="step-btn" onclick="turnOnLights()">💡 Turn On Lights</button>
+            
+            <button id="btn-music" class="step-btn hidden-btn" onclick="playMusic()">🎵 Play Music</button>
+            
+            <button id="btn-decorate" class="step-btn hidden-btn" onclick="decorateRoom()">🎈 Let's Decorate</button>
+            
+            <button id="btn-next" class="step-btn hidden-btn" onclick="goToPage(4)">➡️ A Message From My Heart</button>
+        </div>
+
+        <div class="decorations">
+            <div class="banner-container hidden-decor">
+                <img src="https://em-content.zobj.net/source/microsoft-teams/337/party-popper_1f389.png" class="banner-img">
+                <div class="bunting">🔻🔻🔻🔻🔻🔻🔻</div>
+            </div>
+            <div class="cake-container hidden-decor">
+                <div class="cake">🎂</div>
+            </div>
+            <h2 class="hbd-text hidden-decor">Happy Birthday!!</h2>
+        </div>
+    </div>
+
+    <div id="page4" class="screen hidden">
+        <div class="envelope-container" onclick="openEnvelope()">
+            <div class="envelope">
+                <div class="flap"></div>
+                <div class="body"></div>
+                <div class="letter">
+                    <p>My Gorgeous Bubuu,</p>
+                    <p>
+                        Na bangarammuuuuu happy birthday raaa. Happy birthday ra cutuluu 
+                        Love u soo much ra bangarammuuuu❤️. In this 5 years i have seen a lot with you cutuu
+                        you are the support pillar i had when there was nobody even my parents. Even na parents nan vadilesinapudu kuda nan vadhalale
+                        that shows how much u love me . Enno silly mistakes chesina telsi chesina telvaka chesina
+                        enni chesina nuv ni manasula petukoni nan mosinav . Antha kanna oka boy ki m kavale.
+                        Yes na lo chana faults unnayi which u dont deserve but one thinb chpali ante i have seen no where a girl who understands this much 
+                        Thinks every time for me and cares for me . Intha kanna nak m vadhee even though nuv na mida kopadu, tittu 
+                        nen epatiki ni vadine na babyluuu i love u sooo much cutuuuuu enni chpina takkuve. The moment u accepted me na life motham change ayindi
+                        from studies to everything . Everything ante Everything change ayindi and i am grateful for that darlingg 
+                        i know u are goinv through a lot of tensions but okati gurthu petuko cutuuu i am there i will always be there
+                        maybe apudu apudu tikka panulu nin bezaar chese lekkal chestan emo or like without knowing hurt chesta and i regret it sorrry darlingg
+                        sorrry darling u deserve the best happiness in this world. nuv annukunavi anni jargali ee year without any hurdles and yes next year
+                        manam ekkada unna kalsi celebrate cheskovali ni bday entha grand ga ante antha grand ga.
+                        from the moment na kosam goda dunkinnapati nundi to the trips nen chana enjoy chesa buuu.
+                        when i am with youuu i felt alive . na valla enno avamanalu orchukunav vere eh girl ayina vadilesi velledi.
+                        but nuv unnav natho na odu ani and i keep that. i am sorrry for every avamanam that was caused by me i deeply regret it 
+                        sorrry cutuuu as we are stepping into 2026 i am promising you i will be responsible for my things and be a better person than last year 
+                        i am sorrry cutuuu and i love u the most bubuuu❤️
+                        
+                        <br><br>
+                        Happy Birthday My love! ❤️
+                        <p>Happy Birthday My Jaanu! ❤️</p>
+                        <p>Happy Birthday My cutuuu! ❤️</p>
+                        <p>Happy birthday My Darlinguuu! ❤️</p>
+                        <p>Happy birthday My barreyluu! ❤️</p>
+                        <p>Happy Birthday My Bujjikonda! ❤️</p>
+                        
+                        
+                        <p>I Love u sooo much Pranitha 😘</p>
+                        your's 
+                              <p>Duduu</p>
+                    </p>
+                </div>
+            </div>
+            <p class="click-hint">Click to Open 💌</p>
+        </div>
+    </div>
+
+    <audio id="bg-music" loop>
+        <source src="music.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
